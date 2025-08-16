@@ -88,8 +88,10 @@ def main():
             if event.type == pygame.QUIT:
                 pass
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_c and pygame.key.get_mods() & pygame.KMOD_CTRL:
-                    print("Exiting on Ctrl+C")
+                mods = pygame.key.get_mods()
+                # Ignore Caps Lock state for Ctrl+C check
+                if event.key == pygame.K_1 and (mods & ~pygame.KMOD_CAPS & pygame.KMOD_CTRL):
+                    print("Exiting on Ctrl+1")
                     running = False
                 else:
                     animations.append(ShapeAnimation())
